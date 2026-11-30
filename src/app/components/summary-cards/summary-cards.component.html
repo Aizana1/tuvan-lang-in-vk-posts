@@ -1,0 +1,41 @@
+<div class="data-summary" *ngIf="data.length > 0">
+  <div class="summary-header">
+    <h3>{{ translationService.translate('summaryTitle') }}</h3>
+    <button class="download-csv-btn" (click)="downloadCsvRequest.emit()">
+      {{ translationService.translate('downloadCsv') }}
+    </button>
+  </div>
+  <div class="summary-cards">
+    <div class="summary-card">
+      <div class="card-title">{{ translationService.translate('totalRecords') }}</div>
+      <div class="card-value">{{ statistics.getTotal(data) | number }}</div>
+    </div>
+    <div class="summary-card card-ngu">
+      <div class="card-title">{{ translationService.translate('tuvanNgu') }}</div>
+      <div class="card-value">{{ statistics.getTuvanNguSum(data) | number }}</div>
+      <div class="card-subtitle">
+        {{ statistics.getTuvanNguPercent(data).toFixed(1) }}%
+        ({{ translationService.translate('average') }})
+      </div>
+      <div class="card-n">{{ translationService.translate('nLabel') }} = {{ statistics.getTotal(data) | number }}</div>
+    </div>
+    <div class="summary-card card-rus-kb">
+      <div class="card-title">{{ translationService.translate('tuvanRusKeyboard') }}</div>
+      <div class="card-value">{{ statistics.getTuvanRusSum(data) | number }}</div>
+      <div class="card-subtitle">
+        {{ statistics.getTuvanRusPercent(data).toFixed(1) }}%
+        ({{ translationService.translate('average') }})
+      </div>
+      <div class="card-n">{{ translationService.translate('nLabel') }} = {{ statistics.getTotal(data) | number }}</div>
+    </div>
+    <div class="summary-card card-russian">
+      <div class="card-title">{{ translationService.translate('russian') }}</div>
+      <div class="card-value">{{ statistics.getRussianSum(data) | number }}</div>
+      <div class="card-subtitle">
+        {{ statistics.getRussianPercent(data).toFixed(1) }}%
+        ({{ translationService.translate('average') }})
+      </div>
+      <div class="card-n">{{ translationService.translate('nLabel') }} = {{ statistics.getTotal(data) | number }}</div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,10 @@
+<div class="chart-inner">
+  <div class="canvas-container">
+    <canvas #canvas></canvas>
+  </div>
+  <div class="chart-actions">
+    <button class="download-btn" (click)="downloadPng()">
+      {{ translationService.translate('downloadPng') }}
+    </button>
+  </div>
+</div>

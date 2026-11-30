@@ -1,0 +1,6 @@
+:host { display: block; height: 100%; }
+.chart-inner { display: flex; flex-direction: column; height: 100%; }
+.canvas-container { position: relative; flex: 1; min-height: 0; }
+.chart-actions { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 0.5rem; }
+.download-btn { padding: 0.4rem 0.8rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 0.8rem; transition: opacity 0.2s; }
+.download-btn:hover { opacity: 0.85; }
