@@ -1,0 +1,43 @@
+<div class="filters-panel">
+  <div class="filter-group">
+    <h3>{{ translationService.translate('selectYears') }}</h3>
+    <div class="checkbox-group">
+      <label *ngFor="let year of availableYears" class="checkbox-label">
+        <input
+          type="checkbox"
+          [checked]="selectedYears.includes(year)"
+          (change)="onYearChange(year, $any($event.target).checked)"
+        />
+        {{ year }}
+      </label>
+    </div>
+  </div>
+
+  <div class="filter-group">
+    <h3>{{ translationService.translate('dataType') }}</h3>
+    <div class="checkbox-group">
+      <label *ngFor="let type of availableTypes" class="checkbox-label">
+        <input
+          type="checkbox"
+          [checked]="selectedTypes.includes(type)"
+          (change)="onTypeChange(type, $any($event.target).checked)"
+        />
+        {{ translationService.translateDataType(type) }}
+      </label>
+    </div>
+  </div>
+
+  <div class="filter-group">
+    <h3>{{ translationService.translate('dataSources') }}</h3>
+    <div class="checkbox-group">
+      <label *ngFor="let source of allSources" class="checkbox-label">
+        <input
+          type="checkbox"
+          [checked]="selectedSources.includes(source)"
+          (change)="onSourceChange(source, $any($event.target).checked)"
+        />
+        {{ translationService.translateSource(source) }}
+      </label>
+    </div>
+  </div>
+</div>

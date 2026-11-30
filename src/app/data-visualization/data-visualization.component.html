@@ -29,12 +29,10 @@
       <h3>{{ translationService.translate("aboutProjectTitle") }}</h3>
       <div>{{ translationService.translate("aboutProject") }}</div>
     </div>
-
     <div>
       <h3>{{ translationService.translate("methodologyTitle") }}</h3>
       <div [innerHTML]="translationService.translate('methodology')"></div>
     </div>
-
     <div>
       <h3>{{ translationService.translate("significanceTitle") }}</h3>
       <div [innerHTML]="translationService.translate('significance')"></div>
@@ -52,126 +50,47 @@
   </div>
 
   <div *ngIf="!isLoading && !errorMessage">
-    <div class="data-summary" *ngIf="getFilteredData().length > 0">
-      <h3>{{ translationService.translate("summaryTitle") }}</h3>
-      <div class="summary-cards">
-        <div class="summary-card">
-          <div class="card-title">
-            {{ translationService.translate("totalRecords") }}
-          </div>
-          <div class="card-value">
-            {{ getTotalSum() | number }}
-          </div>
-        </div>
-        <div class="summary-card">
-          <div class="card-title">
-            {{ translationService.translate("tuvanNgu") }}
-          </div>
-          <div class="card-value">
-            {{ getTuvanNguSum() | number }}
-          </div>
-          <div class="card-subtitle">
-            {{ getTuvanNguAvgPercent().toFixed(1) }}%
-            {{ translationService.translate("average") }}
-          </div>
-        </div>
-        <div class="summary-card">
-          <div class="card-title">
-            {{ translationService.translate("tuvanRusKeyboard") }}
-          </div>
-          <div class="card-value">
-            {{ getTuvanRusSum() | number }}
-          </div>
-          <div class="card-subtitle">
-            {{ getTuvanRusAvgPercent().toFixed(1) }}%
-            {{ translationService.translate("average") }}
-          </div>
-        </div>
-        <div class="summary-card">
-          <div class="card-title">
-            {{ translationService.translate("russian") }}
-          </div>
-          <div class="card-value">
-            {{ getRussianSum() | number }}
-          </div>
-          <div class="card-subtitle">
-            {{ getRussianAvgPercent().toFixed(1) }}%
-            {{ translationService.translate("average") }}
-          </div>
-        </div>
-      </div>
-    </div>
+    <app-summary-cards
+      [data]="filteredData"
+      (downloadCsvRequest)="downloadCsv()"
+    ></app-summary-cards>
 
     <div class="main-cointaner">
-      <div class="filters-panel">
-        <div class="filter-group">
-          <h3>{{ translationService.translate("selectYears") }}</h3>
-          <div class="checkbox-group">
-            <label *ngFor="let year of availableYears" class="checkbox-label">
-              <input
-                type="checkbox"
-                [checked]="selectedYears.includes(year)"
-                (change)="onYearChange(year, $event)"
-              />
-              {{ year }}
-            </label>
-          </div>
-        </div>
-
-        <div class="filter-group">
-          <h3>{{ translationService.translate("dataType") }}</h3>
-          <div class="checkbox-group">
-            <label *ngFor="let type of availableTypes" class="checkbox-label">
-              <input
-                type="checkbox"
-                [checked]="selectedTypes.includes(type)"
-                (change)="onTypeChange(type, $event)"
-              />
-              {{ translationService.translateDataType(type) }}
-            </label>
-          </div>
-        </div>
-
-        <div class="filter-group">
-          <h3>{{ translationService.translate("dataSources") }}</h3>
-          <div class="checkbox-group">
-            <label
-              *ngFor="let source of availableSources"
-              class="checkbox-label"
-            >
-              <input
-                type="checkbox"
-                [checked]="selectedSources.includes(source.value)"
-                (change)="onSourceChange(source.value, $event)"
-              />
-              {{ source.label }}
-            </label>
-          </div>
-        </div>
-      </div>
+      <app-filters-panel
+        [availableYears]="availableYears"
+        [selectedYears]="selectedYears"
+        [availableTypes]="availableTypes"
+        [selectedTypes]="selectedTypes"
+        [selectedSources]="selectedSources"
+        (yearsChange)="onYearsChange($event)"
+        (typesChange)="onTypesChange($event)"
+        (sourcesChange)="onSourcesChange($event)"
+      ></app-filters-panel>
 
       <div class="charts-container">
         <div class="chart-wrapper">
-          <canvas #lineChart></canvas>
+          <app-chart-line [data]="filteredData"></app-chart-line>
         </div>
-
         <div class="chart-wrapper">
-          <canvas #barChart></canvas>
+          <app-chart-bar [data]="filteredData"></app-chart-bar>
         </div>
-
         <div class="chart-wrapper">
-          <canvas #stackedBarChart></canvas>
+          <app-chart-stacked [data]="filteredData"></app-chart-stacked>
         </div>
-
         <div class="chart-wrapper chart-small">
-          <canvas #pieChart></canvas>
+          <app-chart-pie [data]="filteredData"></app-chart-pie>
+        </div>
+        <div class="chart-wrapper">
+          <app-chart-ratio [data]="filteredData"></app-chart-ratio>
         </div>
       </div>
     </div>
 
-    <div *ngIf="getFilteredData().length === 0" class="no-data-message">
+    <div *ngIf="filteredData.length === 0" class="no-data-message">
       <p>{{ translationService.translate("noData") }}</p>
       <p>{{ translationService.translate("noDataHint") }}</p>
     </div>
+
+    <app-methodology-section></app-methodology-section>
   </div>
 </div>
